@@ -18,7 +18,7 @@ const path = require("node:path");
 const { SEED_NETWORKS, NETWORK_GROUPS, COUNTRIES, networkSlug, networkMeta, countryMeta, notFoundHtml, breadcrumbHtml, displayName } = require("../networks.js");
 const root = path.join(__dirname, "..");
 
-const NOTE = "<!-- Generated from index.html by tools/make-pages.js — do not edit by hand. -->";
+const NOTE = "<!-- Generated from index.html by tools/make-pages.js: do not edit by hand. -->";
 const REPO = "https://github.com/jmicaux/upcoming-tv-shows";
 const BMC = "https://buymeacoffee.com/jmicaux";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -99,7 +99,7 @@ function homeHtml(data) {
       .sort((a, b) => a.airdate.localeCompare(b.airdate) || a.show.name.localeCompare(b.show.name));
     const rows = firstPerShow(premieres).slice(0, MAX_HOME).map((it) => {
       const chan = it.show.channel.name;
-      return `<li><time datetime="${esc(it.airdate)}">${esc(fmtDay(it.airdate))}</time> · <strong>${esc(it.show.name)}</strong> · <a href="network/${networkSlug(chan)}">${esc(displayName(chan))}</a> — ${esc(premiereTag(it))}</li>`;
+      return `<li><time datetime="${esc(it.airdate)}">${esc(fmtDay(it.airdate))}</time> · <strong>${esc(it.show.name)}</strong> · <a href="network/${networkSlug(chan)}">${esc(displayName(chan))}</a>: ${esc(premiereTag(it))}</li>`;
     });
     if (rows.length) body += `\n      <h2>Next premieres</h2>\n      <ul>\n        ${rows.join("\n        ")}\n      </ul>`;
     body += "\n      " + updatedLine(data);
@@ -121,7 +121,7 @@ function networkHtml(raw, data) {
   for (const monthKey of data.index.months) {
     const rows = firstPerShow(items.filter((it) => it.airdate.startsWith(monthKey))).slice(0, MAX_PER_MONTH).map((it) => {
       const code = epCode(it), tag = premiereTag(it);
-      return `<li><time datetime="${esc(it.airdate)}">${esc(fmtDay(it.airdate))}</time> · <strong>${esc(it.show.name)}</strong>${code ? " · " + esc(code) : ""}${tag ? " — " + esc(tag) : ""}</li>`;
+      return `<li><time datetime="${esc(it.airdate)}">${esc(fmtDay(it.airdate))}</time> · <strong>${esc(it.show.name)}</strong>${code ? " · " + esc(code) : ""}${tag ? ": " + esc(tag) : ""}</li>`;
     });
     if (rows.length) months.push(`<h2>${esc(fmtMonth(monthKey))}</h2>\n      <ul>\n        ${rows.join("\n        ")}\n      </ul>`);
   }
@@ -169,7 +169,7 @@ function countryHtml(c, data) {
   for (const monthKey of data.index.months) {
     const rows = firstPerShow(items.filter((it) => it.airdate.startsWith(monthKey))).slice(0, MAX_PER_MONTH).map((it) => {
       const code = epCode(it), tag = premiereTag(it), chan = it.show.channel.name;
-      return `<li><time datetime="${esc(it.airdate)}">${esc(fmtDay(it.airdate))}</time> · <strong>${esc(it.show.name)}</strong>${code ? " · " + esc(code) : ""} · <a href="network/${networkSlug(chan)}">${esc(displayName(chan))}</a>${tag ? " — " + esc(tag) : ""}</li>`;
+      return `<li><time datetime="${esc(it.airdate)}">${esc(fmtDay(it.airdate))}</time> · <strong>${esc(it.show.name)}</strong>${code ? " · " + esc(code) : ""} · <a href="network/${networkSlug(chan)}">${esc(displayName(chan))}</a>${tag ? ": " + esc(tag) : ""}</li>`;
     });
     if (rows.length) months.push(`<h2>${esc(fmtMonth(monthKey))}</h2>\n      <ul>\n        ${rows.join("\n        ")}\n      </ul>`);
   }

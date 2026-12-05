@@ -5,7 +5,7 @@ const nov = (page) => cardTitles(monthBlock(page, "November 2026"));
 
 test("a channel page shows that channel only, without touching the saved selection", async ({ page }) => {
   await page.goto("network/cbs");
-  await expect(page).toHaveTitle("Upcoming CBS shows and premieres — Upcoming TV Shows");
+  await expect(page).toHaveTitle("Upcoming CBS shows and premieres | Upcoming TV Shows");
   await expect(page.locator("h1.view-title")).toHaveText("Upcoming CBS shows");
   await expect(page.locator("#breadcrumb")).toContainText("CBS");
   await expect.poll(() => nov(page)).toEqual(["Eta Hospital"]);
@@ -20,7 +20,7 @@ test("a channel page shows that channel only, without touching the saved selecti
 
 test("a country page shows all its channels", async ({ page }) => {
   await page.goto("country/united-kingdom");
-  await expect(page).toHaveTitle("Upcoming TV shows in the United Kingdom — Upcoming TV Shows");
+  await expect(page).toHaveTitle("Upcoming TV shows in the United Kingdom | Upcoming TV Shows");
   await expect(page.locator("h1.view-title")).toHaveText("Upcoming TV shows in the United Kingdom");
   await expect.poll(() => nov(page)).toEqual(["Gamma Files", "Delta Quiz"]);
   await expect(page.getByRole("button", { name: "Clear United Kingdom filter" })).toBeVisible();

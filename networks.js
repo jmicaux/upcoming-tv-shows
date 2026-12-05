@@ -98,7 +98,7 @@
   const SITE_META = {
     title: "Upcoming TV Shows",
     description: "Track upcoming TV and streaming premieres month by month across US, UK, Australian, Nordic and French channels. Follow your favorites and filter by genre.",
-    twitterDescription: "Upcoming TV and streaming premieres month by month — US, UK, Australian, Nordic and French channels. Filter by genre.",
+    twitterDescription: "Upcoming TV and streaming premieres month by month: US, UK, Australian, Nordic and French channels. Filter by genre.",
     url: SITE_URL,
   };
   // Title, description and URL of a channel page (generated page and in-app navigation alike).
@@ -106,7 +106,7 @@
     const name = displayName(raw);
     const description = `New and returning ${name} series, month by month: premiere dates, seasons and episodes. Free, no account needed.`;
     return {
-      title: `Upcoming ${name} shows and premieres — Upcoming TV Shows`,
+      title: `Upcoming ${name} shows and premieres | Upcoming TV Shows`,
       description, twitterDescription: description,
       url: SITE_URL + "network/" + networkSegment(raw),
     };
@@ -116,7 +116,7 @@
   function countryMeta(c) {
     const description = `New and returning TV series on the main channels in ${c.inName} (${c.names.slice(0, 3).map(displayName).join(", ")} and more), month by month: premiere dates, seasons and episodes. Free, no account needed.`;
     return {
-      title: `Upcoming TV shows in ${c.inName} — Upcoming TV Shows`,
+      title: `Upcoming TV shows in ${c.inName} | Upcoming TV Shows`,
       description, twitterDescription: description,
       url: SITE_URL + "country/" + c.slug,
     };

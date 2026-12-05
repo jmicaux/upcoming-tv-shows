@@ -32,14 +32,14 @@
     const { error } = await client.from("preferences").upsert({ user_id: user.id, data: prefs, updated_at: updatedAt });
     if (error) throw error;
   }
-  const STATUS_TITLE = { idle: "Account", syncing: "Syncing…", synced: "Synced", error: "Sync failed — will retry", offline: "Sync unavailable" };
+  const STATUS_TITLE = { idle: "Account", syncing: "Syncing…", synced: "Synced", error: "Sync failed, will retry", offline: "Sync unavailable" };
   function onStatus(s) {
-    if (s === "error" && syncStatus !== "error") toast("Sync failed — will retry on your next change");
+    if (s === "error" && syncStatus !== "error") toast("Sync failed, will retry on your next change");
     syncStatus = s;
     accountBtn.dataset.sync = s;
     accountBtn.title = STATUS_TITLE[s] || "Account";
     // The coloured dot alone must not carry the state (WCAG 1.4.1).
-    accountBtn.setAttribute("aria-label", s === "idle" ? "Account" : `Account — ${STATUS_TITLE[s]}`);
+    accountBtn.setAttribute("aria-label", s === "idle" ? "Account" : `Account: ${STATUS_TITLE[s]}`);
     const line = document.getElementById("accountSyncLine");
     if (line) line.textContent = STATUS_TITLE[s] || "";
   }
@@ -124,7 +124,7 @@
       el.modalBody.innerHTML = `
         <div class="account">
           <h2 class="modal-title">Account</h2>
-          <p class="settings-note">Sign in to keep your channels, watchlist and settings on every device. Optional — everything also works without an account.</p>
+          <p class="settings-note">Sign in to keep your channels, watchlist and settings on every device. Optional: everything also works without an account.</p>
           <div class="account-row">
             <button type="button" class="account-btn-primary" id="googleBtn" data-provider="google">${GOOGLE_SVG} Continue with Google</button>
             <button type="button" class="account-btn-primary" id="githubBtn" data-provider="github">${GITHUB_SVG} Continue with GitHub</button>
@@ -208,7 +208,7 @@
       await sync.flush();
       const { error } = await client.auth.signOut({ scope: "local" }); // this device only
       if (error) setStatus(errMsg(error), "error");
-      else toast("Signed out — your preferences stay on this device");
+      else toast("Signed out. Your preferences stay on this device");
     });
     const deleteBtn = el.modalBody.querySelector("#deleteBtn");
     const confirmBox = el.modalBody.querySelector("#deleteConfirm");

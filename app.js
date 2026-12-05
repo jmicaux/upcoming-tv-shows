@@ -90,7 +90,7 @@ function saveSet(key, set) {
 }
 function saveFavorites() {
   try { localStorage.setItem(FAV_KEY, JSON.stringify(state.favorites)); }
-  catch { toast("Storage full — your watchlist may not be saved."); }
+  catch { toast("Storage full: your watchlist may not be saved."); }
   emitPrefsChanged();
 }
 
@@ -564,11 +564,11 @@ function statusLabel(show) {
     "Ended": "Ended",
     "To Be Determined": "TBD",
     "In Development": "In development",
-  })[show.status] || show.status || "—";
+  })[show.status] || show.status || "-";
 }
 
 function searchCardHtml(show) {
-  const chan = show.channel ? show.channel.name : "—";
+  const chan = show.channel ? show.channel.name : "-";
   return `
     <article class="card" data-show-id="${escapeAttr(String(show.id))}">
       <div class="card-body">
@@ -1026,8 +1026,8 @@ function updateHeadMeta(view, network, country) {
   updateBreadcrumb(crumbFor(view, network, country));
   const { SITE_META, networkMeta, countryMeta } = window.UpcomingNetworks;
   const m = network ? networkMeta(network) : country ? countryMeta(country) : SITE_META;
-  const title = view === "watchlist" ? "Watchlist — " + SITE_META.title
-    : view === "notfound" ? "Page not found — " + SITE_META.title : m.title;
+  const title = view === "watchlist" ? "Watchlist | " + SITE_META.title
+    : view === "notfound" ? "Page not found | " + SITE_META.title : m.title;
   document.title = title;
   const set = (sel, attr, value) => { const n = document.head.querySelector(sel); if (n) n.setAttribute(attr, value); };
   set('meta[name="description"]', "content", m.description);
@@ -1285,7 +1285,7 @@ function drawWatchlist(favs) {
 
 function watchlistCardHtml(fav) {
   const show = showFor(fav.id) || fav; // fav is lean { id, name }; details come from the hydration cache
-  const chan = show.channel ? show.channel.name : "—";
+  const chan = show.channel ? show.channel.name : "-";
   return `
     <article class="card" data-show-id="${escapeAttr(String(show.id))}">
       <div class="card-body">
@@ -1453,13 +1453,13 @@ function watchLinkHtml(channelName, title, cls) {
 
 // Card meta line: channel name as a quick-filter link (+ streaming tag).
 function chanMetaHtml(channel) {
-  if (!channel) return "—";
+  if (!channel) return "-";
   const stream = channel.streaming ? ' <span class="tag-stream">streaming</span>' : "";
   return `<a class="chan-link" href="${escapeAttr(networkUrl(channel.name))}" data-chan="${escapeAttr(channel.name)}">${escapeHtml(window.UpcomingNetworks.displayName(channel.name))}</a>${stream}`;
 }
 
 function cardHtml(it) {
-  const chan = it.show.channel ? it.show.channel.name : "—";
+  const chan = it.show.channel ? it.show.channel.name : "-";
   const past = isPastDate(it.airdate);
   const premiere = it.number === 1
     ? (it.season === 1 ? "Series premiere" : `Season ${it.season}`)
@@ -1543,7 +1543,7 @@ function showModal(s, ep) {
     : "";
   const summary = sanitizeHtml(s.summary) || "<p>No summary available.</p>";
 
-  const sub = [s.channel ? s.channel.name + (s.channel.streaming ? " (streaming)" : "") : "—"];
+  const sub = [s.channel ? s.channel.name + (s.channel.streaming ? " (streaming)" : "") : "-"];
   if (ep && ep.airdate) sub.push(formatDay(ep.airdate));
   else if (s.status) sub.push(s.status);
   if (ep && ep.season != null) sub.push(`S${ep.season}E${ep.number}`);
@@ -1599,7 +1599,7 @@ function hideModal() {
 /* ---------- Watch settings (channel → provider overrides) ---------- */
 function saveOverrides() {
   try { localStorage.setItem(OVERRIDES_KEY, JSON.stringify(state.watchOverrides)); }
-  catch { toast("Storage full — watch settings may not be saved."); }
+  catch { toast("Storage full: watch settings may not be saved."); }
   emitPrefsChanged();
 }
 
@@ -1672,7 +1672,7 @@ function saveTmdbKey(value) {
   try { key ? localStorage.setItem(TMDB_KEY_STORAGE, key) : localStorage.removeItem(TMDB_KEY_STORAGE); }
   catch { /* ignore quota */ }
   clearTmdbCache();
-  toast(key ? "TMDB key saved — reloading French channels" : "TMDB key cleared");
+  toast(key ? "TMDB key saved, reloading French channels" : "TMDB key cleared");
   resetFeed(); // rebuild so months re-fetch (now) with the FR channels
 }
 

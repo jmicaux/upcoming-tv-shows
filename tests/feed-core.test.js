@@ -83,8 +83,8 @@ test("make-pages --data bakes lists, intro and premieres into the pages", () => 
   const page = files["network/netflix.html"];
   assert.match(page, /<h1 id="prerender-title">Upcoming Netflix shows<\/h1>/);
   assert.match(page, /Netflix has 2 new and returning series scheduled from November 11, 2026 through the end of November 2026\. Next premiere: <strong>Returning<\/strong> \(season premiere, November 15, 2026\)\./);
-  assert.match(page, /<time datetime="2026-11-15">Nov 15<\/time> · <strong>Returning<\/strong> · S3E1 — season premiere/);
-  assert.match(page, /<strong>New &lt;Show&gt;<\/strong> · S1E1 — series premiere/);
+  assert.match(page, /<time datetime="2026-11-15">Nov 15<\/time> · <strong>Returning<\/strong> · S3E1: season premiere/);
+  assert.match(page, /<strong>New &lt;Show&gt;<\/strong> · S1E1: series premiere/);
   assert.doesNotMatch(page, /Old Show/);
   assert.equal((page.match(/<li><time[^>]*>[^<]*<\/time> · <strong>New &lt;Show&gt;/g) || []).length, 1);
   assert.match(page, /<meta name="description" content="2 new and returning Netflix series scheduled; next premiere: Returning \(Nov 15\)\./);
@@ -95,7 +95,7 @@ test("make-pages --data bakes lists, intro and premieres into the pages", () => 
   assert.match(files["sitemap.xml"], /network\/netflix</);
   // Home: h1, next premieres linking to the channel, dateModified.
   assert.match(files["index.html"], /<h2>Next premieres<\/h2>/);
-  assert.match(files["index.html"], /<strong>Returning<\/strong> · <a href="network\/netflix">Netflix<\/a> — season premiere/);
+  assert.match(files["index.html"], /<strong>Returning<\/strong> · <a href="network\/netflix">Netflix<\/a>: season premiere/);
   assert.match(files["index.html"], /"dateModified": "2026-11-11T04:00:00Z"/);
   // Every page links to every channel page (footer).
   assert.match(files["watchlist.html"], /<a href="network\/bbc-one">BBC One<\/a>/);
